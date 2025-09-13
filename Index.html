@@ -1,0 +1,142 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample One‑Page Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#6366f1; /* indigo-500 */
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;gap:10px;align-items:center}
+    .logo .mark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#8b5cf6);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero .title{font-size:28px;font-weight:700;margin-bottom:12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:12px 18px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:600}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .feature{padding:16px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbff)}
+    footer{margin-top:40px;padding:20px 0;color:var(--muted);font-size:14px;text-align:center}/* responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .features{grid-template-columns:repeat(2,1fr)}
+  nav a{display:none}
+}
+@media (max-width:520px){
+  .features{grid-template-columns:1fr}
+  .logo .mark{width:38px;height:38px}
+  .hero .title{font-size:22px}
+}
+
+/* simple contact form */
+form input, form textarea{width:100%;padding:10px;border:1px solid #e6edf3;border-radius:8px;margin-top:8px}
+form button{margin-top:10px;padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">S</div>
+        <div>
+          <div style="font-weight:700">SampleSite</div>
+          <div style="font-size:12px;color:var(--muted)">Simple · Responsive · Fast</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header><main>
+  <section class="hero">
+    <div>
+      <h1 class="title">Beautiful, minimal sample website — ready to customize.</h1>
+      <p>Use this as a starting point for your portfolio, landing page, or demo. Clean layout, responsive and easy to edit.</p>
+      <a class="cta" href="#contact">Get in touch</a>
+
+      <div class="features card" style="margin-top:22px">
+        <div class="feature">
+          <h3 style="margin:0 0 8px">Fast to edit</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">All markup in one file — change text, colors or images quickly.</p>
+        </div>
+        <div class="feature">
+          <h3 style="margin:0 0 8px">Responsive</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">Looks good on phones, tablets and desktops.</p>
+        </div>
+        <div class="feature">
+          <h3 style="margin:0 0 8px">Lightweight</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">No frameworks required. Start simple or extend to React later.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card" style="text-align:center">
+      <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="placeholder" style="max-width:100%;border-radius:8px;margin-bottom:12px">
+      <div style="font-weight:700;margin-bottom:6px">Quick demo image</div>
+      <div style="color:var(--muted);font-size:13px">Replace with your own screenshot or artwork.</div>
+    </aside>
+  </section>
+
+  <section id="about" style="margin-top:34px">
+    <div class="card">
+      <h2 style="margin-top:0">About this sample</h2>
+      <p style="color:var(--muted)">This is a single-page example built with semantic HTML and plain CSS so you can understand and modify every part easily. If you want I can convert it to React, add animations, or create a multi-page template.</p>
+    </div>
+  </section>
+
+  <section id="features" style="margin-top:22px">
+    <div class="card">
+      <h2 style="margin-top:0">Features</h2>
+      <ul style="color:var(--muted)">
+        <li>Hero + image card</li>
+        <li>Simple features grid</li>
+        <li>Contact form (no backend) — client-side demo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:22px">
+    <div class="card">
+      <h2 style="margin-top:0">Contact</h2>
+      <form onsubmit="handleSubmit(event)">
+        <label>Name</label>
+        <input type="text" name="name" required placeholder="Your name">
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+        <label>Message</label>
+        <textarea name="message" rows="4" placeholder="Tell me about your project..."></textarea>
+        <button type="submit">Send (demo)</button>
+        <div id="notice" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © SampleSite — built for demo purposes
+</footer>
+
+  </div>  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const d = new FormData(e.target);
+      document.getElementById('notice').textContent = `Thanks ${d.get('name') || ''}! (This is a client-side demo — no email sent.)`;
+      e.target.reset();
+    }
+  </script></body>
+</html>
